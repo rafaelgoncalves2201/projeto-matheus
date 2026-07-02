@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub - UI Design System & Telas</title>
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           DESIGN SYSTEM (Reset, Variáveis, Globais)
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --secondary: #10B981;
+            --secondary-hover: #059669;
+            --background: #F5F7FA;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --text-light: #9CA3AF;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --error: #EF4444;
+            --warning: #F59E0B;
+            --success: #22C55E;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --sidebar-width: 260px;
+            --navbar-height: 72px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* Scrollbar moderna */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 8px;
+        }
+
+        /* ============================================
+           SIDEBAR (Navegação entre telas)
+           ============================================ */
+        .sidebar-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-nav .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 24px 32px 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .sidebar-nav .logo i {
+            font-size: 28px;
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+            padding: 8px;
+            border-radius: var(--radius);
+        }
+
+        .sidebar-nav .logo span {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        .sidebar-nav .logo span small {
+            font-weight: 400;
+            color: var(--text-secondary);
+            font-size: 12px;
+            display: block;
+            margin-top: -4px;
+        }
+
+        .sidebar-nav .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            padding: 0 24px;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--background);
+            color: var(--text-primary);
+        }
+
+        .sidebar-nav a.active {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* ============================================
+           MAIN CONTENT
+           ============================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 32px 40px 80px 40px;
+            min-height: 100vh;
+        }
+
+        /* Navbar superior */
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .top-navbar .page-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .top-navbar .page-title small {
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-left: 12px;
+        }
+
+        .top-navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-navbar .user-info .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* ============================================
+           COMPONENTES REUTILIZÁVEIS
+           ============================================ */
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: var(--font);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: var(--secondary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .btn-ghost:hover {
+            background: var(--background);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+        .btn-lg {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+        .btn-block {
+            width: 100%;
+        }
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+
+        /* Inputs */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+        .form-group .input-wrapper {
+            position: relative;
+        }
+        .form-group .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 16px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-family: var(--font);
+            font-size: 14px;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--text-primary);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .form-control::placeholder {
+            color: var(--text-light);
+        }
+        .form-control.with-icon {
+            padding-left: 44px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            gap: 4px;
+        }
+        .badge-success {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        .badge-warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        .badge-danger {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        .badge-info {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+        .badge-primary {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        /* Tabelas */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: var(--background);
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .table tbody tr:hover {
+            background: var(--background);
+        }
+
+        /* Avatares */
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .avatar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .avatar-group .avatar-circle {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-4 { margin-top: 16px; }
+        .mt-8 { margin-top: 32px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-8 { margin-bottom: 32px; }
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-secondary); }
+        .text-sm { font-size: 13px; }
+        .text-xs { font-size: 12px; }
+        .fw-600 { font-weight: 600; }
+
+        /* ============================================
+           TELAS ESPECÍFICAS
+           ============================================ */
+
+        /* Tela 2: Busca (Airbnb Style) */
+        .search-hero {
+            background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            color: white;
+            margin-bottom: 32px;
+        }
+        .search-hero h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .search-hero .search-bar {
+            display: flex;
+            background: white;
+            border-radius: var(--radius);
+            padding: 6px;
+            margin-top: 16px;
+            max-width: 600px;
+        }
+        .search-hero .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            outline: none;
+        }
+        .search-hero .search-bar button {
+            padding: 12px 32px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .filter-chips .chip {
+            padding: 8px 18px;
+            background: var(--white);
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-chips .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        .service-card .card-img {
+            height: 160px;
+            background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--primary);
+        }
+        .service-card .card-body {
+            padding: 20px;
+        }
+        .service-card .card-body .name {
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .service-card .card-body .category {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .service-card .card-body .rating {
+            color: var(--warning);
+            font-weight: 600;
+        }
+        .service-card .card-body .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Tela 4: Histórico */
+        .history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Tela 5 & 11: Chat */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 0;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 520px;
+        }
+        .chat-sidebar {
+            background: var(--background);
+            border-right: 1px solid var(--border);
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .chat-sidebar .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .chat-sidebar .chat-item:hover {
+            background: var(--white);
+        }
+        .chat-sidebar .chat-item.active {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        .chat-message {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: var(--radius);
+            font-size: 14px;
+        }
+        .chat-message.sent {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-message.received {
+            background: var(--background);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: var(--font);
+        }
+
+        /* Tela 12: Admin Dashboard */
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        .stat-card .stat-icon {
+            font-size: 32px;
+            color: var(--primary);
+            opacity: 0.2;
+            float: right;
+        }
+        .stat-card .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+        }
+        .stat-card .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Gráficos simulados */
+        .chart-placeholder {
+            background: var(--background);
+            border-radius: var(--radius);
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 16px;
+            padding: 20px;
+        }
+        .chart-bar {
+            width: 40px;
+            background: var(--primary);
+            border-radius: 6px 6px 0 0;
+            transition: var(--transition);
+            min-height: 20px;
+        }
+
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 1200px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar-nav { transform: translateX(-100%); width: 280px; }
+            .sidebar-nav.open { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 24px; }
+            .chat-container { grid-template-columns: 1fr; height: auto; }
+            .chat-sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 200px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .search-hero { padding: 24px; }
+            .search-hero .search-bar { flex-direction: column; gap: 8px; background: transparent; padding: 0; }
+            .search-hero .search-bar input { border-radius: var(--radius); background: white; }
+            .search-hero .search-bar button { border-radius: var(--radius); }
+        }
+
+        @media (max-width: 640px) {
+            .grid-4 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .top-navbar { flex-direction: column; align-items: flex-start; }
+            .stat-card .stat-number { font-size: 24px; }
+            .main-content { padding: 16px; }
+            .history-item { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ============================================
+           TOGGLE PARA MOBILE
+           ============================================ */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+        }
+        @media (max-width: 992px) {
+            .menu-toggle { display: block; }
+        }
+
+        /* Classe para ocultar telas */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        .empty-state i {
+            font-size: 64px;
+            color: var(--border);
+            margin-bottom: 16px;
+        }
+        .empty-state h4 {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, var(--background) 25%, var(--border) 50%, var(--background) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius);
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .skeleton-text {
+            height: 12px;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        .skeleton-text.short {
+            width: 60%;
+        }
+        .skeleton-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+        }
+        .skeleton-card {
+            height: 200px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    SIDEBAR DE NAVEGAÇÃO
+    ============================================ -->
+    <nav class="sidebar-nav" id="sidebarNav">
+        <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <span>ServiceHub <small>UI Kit v2.0</small></span>
+        </div>
+
+        <div class="section-title">Contratante</div>
+        <a href="#" class="active" data-screen="screen1"><i class="fas fa-user-plus"></i> 1. Cadastro</a>
+        <a href="#" data-screen="screen2"><i class="fas fa-search"></i> 2. Busca</a>
+        <a href="#" data-screen="screen3"><i class="fas fa-credit-card"></i> 3. Pagamento</a>
+        <a href="#" data-screen="screen4"><i class="fas fa-history"></i> 4. Histórico</a>
+        <a href="#" data-screen="screen5"><i class="fas fa-comment-dots"></i> 5. Chat</a>
+
+        <div class="section-title">Prestador</div>
+        <a href="#" data-screen="screen6"><i class="fas fa-id-card"></i> 6. Cadastro</a>
+        <a href="#" data-screen="screen7"><i class="fas fa-toggle-on"></i> 7. Disponível</a>
+        <a href="#" data-screen="screen8"><i class="fas fa-wallet"></i> 8. Carteira</a>
+        <a href="#" data-screen="screen9"><i class="fas fa-list-ul"></i> 9. Histórico</a>
+        <a href="#" data-screen="screen10"><i class="fas fa-user-circle"></i> 10. Perfil</a>
+        <a href="#" data-screen="screen11"><i class="fas fa-comment-dollar"></i> 11. Chat</a>
+
+        <div class="section-title">Administrador</div>
+        <a href="#" data-screen="screen12"><i class="fas fa-chart-pie"></i> 12. Dashboard</a>
+        <a href="#" data-screen="screen13"><i class="fas fa-file-alt"></i> 13. Relatórios</a>
+        <a href="#" data-screen="screen14"><i class="fas fa-users"></i> 14. Clientes</a>
+        <a href="#" data-screen="screen15"><i class="fas fa-user-tie"></i> 15. Prestadores</a>
+        <a href="#" data-screen="screen16"><i class="fas fa-coins"></i> 16. Financeiro</a>
+    </nav>
+
+    <!-- ============================================
+    CONTEÚDO PRINCIPAL
+    ============================================ -->
+    <div class="main-content">
+        <!-- Menu Toggle Mobile -->
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- ============================================
+        TELA 1: CONTRATANTE - CADASTRO
+        ============================================ -->
+        <div id="screen1" class="screen active">
+            <div class="top-navbar">
+                <h1 class="page-title">Cadastro <small>Contratante</small></h1>
+                <div class="user-info">
+                    <span class="text-sm text-muted">Já tem conta?</span>
+                    <button class="btn btn-outline btn-sm">Entrar</button>
+                </div>
+            </div>
+
+            <div class="card" style="max-width: 720px; margin: 0 auto;">
+                <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 24px;">
+                    <button class="btn btn-outline" style="flex:1;"><i class="fab fa-google"></i> Google</button>
+                    <button class="btn btn-outline" style="flex:1;"><i class="fab fa-apple"></i> Apple</button>
+                </div>
+                <div style="text-align: center; color: var(--text-light); margin-bottom: 20px;">ou use seu email</div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Nome completo</label>
+                        <input type="text" class="form-control" placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label>CPF</label>
+                        <input type="text" class="form-control" placeholder="000.000.000-00">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Data de nascimento</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" class="form-control" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" class="form-control" placeholder="exemplo@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" class="form-control" placeholder="••••••••">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Confirmar senha</label>
+                    <input type="password" class="form-control" placeholder="••••••••">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>CEP</label>
+                        <input type="text" class="form-control" placeholder="00000-000">
+                    </div>
+                    <div class="form-group">
+                        <label>Cidade</label>
+                        <input type="text" class="form-control" placeholder="Sua cidade">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select class="form-control">
+                            <option>SP</option>
+                            <option>RJ</option>
+                            <option>MG</option>
+                            <option>BA</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" class="form-control" placeholder="Rua, número, bairro">
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+                    <input type="checkbox" id="terms" style="width:18px;height:18px;">
+                    <label for="terms" style="font-size:13px; color: var(--text-secondary);">Li e aceito os <a href="#" style="color:var(--primary);">Termos de Uso</a> e <a href="#" style="color:var(--primary);">Política de Privacidade</a></label>
+                </div>
+
+                <button class="btn btn-primary btn-block btn-lg mt-4">Criar conta</button>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 2: CONTRATANTE - BUSCA
+        ============================================ -->
+        <div id="screen2" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Buscar prestadores</h1>
+                <div class="user-info">
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-sliders-h"></i> Filtros</button>
+                </div>
+            </div>
+
+            <div class="search-hero">
+                <h2>Encontre o profissional ideal</h2>
+                <p>Milhares de prestadores qualificados perto de você</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="O que você precisa? Ex: encanador, designer, professor...">
+                    <button><i class="fas fa-search"></i> Buscar</button>
+                </div>
+            </div>
+
+            <div class="filter-chips">
+                <span class="chip active">Todos</span>
+                <span class="chip">Eletricista</span>
+                <span class="chip">Encanador</span>
+                <span class="chip">Designer</span>
+                <span class="chip">Professor</span>
+                <span class="chip">Marceneiro</span>
+                <span class="chip">Pintor</span>
+            </div>
+
+            <div class="grid-3">
+                <div class="service-card">
+                    <div class="card-img"><i class="fas fa-tools"></i></div>
+                    <div class="card-body">
+                        <div class="flex-between">
+                            <span class="name">Carlos Silva</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="category">Encanador • 2.3 km</div>
+                        <div class="flex-between mt-2">
+                            <span class="price">R$ 80/h</span>
+                            <div>
+                                <button class="btn btn-primary btn-sm">Contratar</button>
+                                <button class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><i class="fas fa-paint-brush"></i></div>
+                    <div class="card-body">
+                        <div class="flex-between">
+                            <span class="name">Ana Oliveira</span>
+                            <span class="rating"><i class="fas fa-star"></i> 5.0</span>
+                        </div>
+                        <div class="category">Designer • 1.5 km</div>
+                        <div class="flex-between mt-2">
+                            <span class="price">R$ 120/h</span>
+                            <div>
+                                <button class="btn btn-primary btn-sm">Contratar</button>
+                                <button class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-img"><i class="fas fa-bolt"></i></div>
+                    <div class="card-body">
+                        <div class="flex-between">
+                            <span class="name">Roberto Lima</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="category">Eletricista • 4.0 km</div>
+                        <div class="flex-between mt-2">
+                            <span class="price">R$ 95/h</span>
+                            <div>
+                                <button class="btn btn-primary btn-sm">Contratar</button>
+                                <button class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 3: CONTRATANTE - PAGAMENTO
+        ============================================ -->
+        <div id="screen3" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Pagamento <small>Resumo do pedido</small></h1>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <div class="card mb-4">
+                        <h3>Resumo do pedido</h3>
+                        <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border);">
+                            <span>Prestador</span>
+                            <span class="fw-600">Carlos Silva</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border);">
+                            <span>Valor do serviço</span>
+                            <span class="fw-600">R$ 240,00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border);">
+                            <span>Taxa da plataforma</span>
+                            <span class="fw-600">R$ 24,00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border);">
+                            <span>Desconto</span>
+                            <span class="fw-600" style="color:var(--success);">- R$ 10,00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding:16px 0; font-size:20px; font-weight:800;">
+                            <span>Total</span>
+                            <span style="color:var(--primary);">R$ 254,00</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <h3>Forma de pagamento</h3>
+                        <div style="display:flex; gap:12px; margin: 16px 0; flex-wrap:wrap;">
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-qrcode"></i> PIX</button>
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-credit-card"></i> Cartão</button>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-barcode"></i> Boleto</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Número do cartão</label>
+                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Validade</label>
+                                <input type="text" class="form-control" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-block btn-lg mt-4">Finalizar Pagamento</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 4: CONTRATANTE - HISTÓRICO
+        ============================================ -->
+        <div id="screen4" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Histórico de serviços</h1>
+                <button class="btn btn-outline btn-sm"><i class="fas fa-filter"></i> Filtrar</button>
+            </div>
+
+            <div class="card">
+                <div class="history-item">
+                    <div class="flex-center">
+                        <div class="avatar-circle">CS</div>
+                        <div>
+                            <div class="fw-600">Carlos Silva</div>
+                            <div class="text-sm text-muted">Encanador • 15/03/2026</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="badge badge-success">Concluído</span>
+                        <span class="fw-600" style="margin-left:12px;">R$ 240,00</span>
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="history-item">
+                    <div class="flex-center">
+                        <div class="avatar-circle">AO</div>
+                        <div>
+                            <div class="fw-600">Ana Oliveira</div>
+                            <div class="text-sm text-muted">Designer • 10/03/2026</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="badge badge-warning">Em andamento</span>
+                        <span class="fw-600" style="margin-left:12px;">R$ 360,00</span>
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="history-item">
+                    <div class="flex-center">
+                        <div class="avatar-circle">RL</div>
+                        <div>
+                            <div class="fw-600">Roberto Lima</div>
+                            <div class="text-sm text-muted">Eletricista • 05/03/2026</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="badge badge-success">Concluído</span>
+                        <span class="fw-600" style="margin-left:12px;">R$ 190,00</span>
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <h3>Avaliar serviço</h3>
+                <div class="flex-center" style="font-size:32px; color: var(--warning); gap:4px; margin: 12px 0;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" rows="2" placeholder="Deixe um comentário sobre o serviço..."></textarea>
+                </div>
+                <button class="btn btn-primary">Enviar Avaliação</button>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 5: CONTRATANTE - CHAT
+        ============================================ -->
+        <div id="screen5" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Chat <small>Negociação</small></h1>
+                <span class="badge badge-success"><i class="fas fa-circle" style="font-size:8px;"></i> Online</span>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <input type="text" class="form-control" placeholder="Pesquisar...">
+                    </div>
+                    <div class="chat-item active">
+                        <div class="avatar-circle">CS</div>
+                        <div>
+                            <div class="fw-600">Carlos Silva</div>
+                            <div class="text-xs text-muted">Encanador • R$ 240,00</div>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="avatar-circle">AO</div>
+                        <div>
+                            <div class="fw-600">Ana Oliveira</div>
+                            <div class="text-xs text-muted">Designer • R$ 360,00</div>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="avatar-circle">RL</div>
+                        <div>
+                            <div class="fw-600">Roberto Lima</div>
+                            <div class="text-xs text-muted">Eletricista • R$ 190,00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-main">
+                    <div class="chat-messages">
+                        <div class="chat-message received">Olá! Vi que você precisa de um encanador. Posso ajudar?</div>
+                        <div class="chat-message sent">Oi! Sim, preciso urgentemente. Qual o valor?</div>
+                        <div class="chat-message received">O valor é R$ 240,00 para o serviço completo. Posso ir hoje à tarde.</div>
+                        <div class="chat-message sent">Ótimo! Fechado. Como faço o pagamento?</div>
+                        <div class="chat-message received">Pode ser via PIX ou cartão. Te envio o link de pagamento.</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-smile"></i></button>
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-paperclip"></i></button>
+                        <input type="text" placeholder="Digite uma mensagem...">
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <div class="flex-between mt-2">
+                        <span class="text-sm text-muted">Valor negociado: R$ 240,00</span>
+                        <button class="btn btn-danger btn-sm">Fechar Serviço</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 6: PRESTADOR - CADASTRO
+        ============================================ -->
+        <div id="screen6" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Cadastro <small>Prestador</small></h1>
+            </div>
+            <div class="card" style="max-width: 720px; margin:0 auto;">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Nome completo</label>
+                        <input type="text" class="form-control" placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label>CPF</label>
+                        <input type="text" class="form-control" placeholder="000.000.000-00">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" class="form-control" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" class="form-control" placeholder="exemplo@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" class="form-control" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Foto de perfil</label>
+                    <div style="border:2px dashed var(--border); border-radius:var(--radius); padding:24px; text-align:center; cursor:pointer;">
+                        <i class="fas fa-cloud-upload-alt" style="font-size:32px; color:var(--text-light);"></i>
+                        <div class="text-sm text-muted">Clique para fazer upload da foto</div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Categoria</label>
+                        <select class="form-control">
+                            <option>Encanador</option>
+                            <option>Eletricista</option>
+                            <option>Designer</option>
+                            <option>Professor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Especialidades</label>
+                        <input type="text" class="form-control" placeholder="Ex: Instalação, manutenção">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea class="form-control" rows="3" placeholder="Fale sobre sua experiência e serviços..."></textarea>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Experiência (anos)</label>
+                        <input type="number" class="form-control" placeholder="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Certificados</label>
+                        <input type="text" class="form-control" placeholder="Ex: NR-10, SENAI">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Área de atendimento</label>
+                    <input type="text" class="form-control" placeholder="Cidades ou regiões">
+                </div>
+                <button class="btn btn-primary btn-block btn-lg mt-4">Cadastrar</button>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 7: PRESTADOR - DISPONÍVEL
+        ============================================ -->
+        <div id="screen7" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Disponibilidade</h1>
+                <div class="flex-center">
+                    <span class="badge badge-success" style="font-size:14px; padding:8px 20px;">
+                        <i class="fas fa-circle" style="font-size:10px;"></i> Disponível
+                    </span>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-sync-alt"></i> Alternar</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Próximos serviços</h3>
+                    <div class="history-item">
+                        <div>
+                            <div class="fw-600">João Santos</div>
+                            <div class="text-sm text-muted">Troca de torneira • 16/03/2026</div>
+                        </div>
+                        <span class="badge badge-info">Confirmado</span>
+                    </div>
+                    <div class="history-item">
+                        <div>
+                            <div class="fw-600">Maria Silva</div>
+                            <div class="text-sm text-muted">Instalação elétrica • 18/03/2026</div>
+                        </div>
+                        <span class="badge badge-warning">Pendente</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Solicitações recebidas</h3>
+                    <div class="history-item">
+                        <div>
+                            <div class="fw-600">Pedro Costa</div>
+                            <div class="text-sm text-muted">Conserto de geladeira</div>
+                        </div>
+                        <div>
+                            <button class="btn btn-success btn-sm">Aceitar</button>
+                            <button class="btn btn-danger btn-sm">Recusar</button>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <div>
+                            <div class="fw-600">Lucia Ferreira</div>
+                            <div class="text-sm text-muted">Pintura de parede</div>
+                        </div>
+                        <div>
+                            <button class="btn btn-success btn-sm">Aceitar</button>
+                            <button class="btn btn-danger btn-sm">Recusar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mt-4">
+                <h3>Agenda</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>16/03/2026</td><td>João Santos</td><td>Troca de torneira</td><td><span class="badge badge-success">Confirmado</span></td></tr>
+                            <tr><td>18/03/2026</td><td>Maria Silva</td><td>Instalação elétrica</td><td><span class="badge badge-warning">Pendente</span></td></tr>
+                            <tr><td>20/03/2026</td><td>Pedro Costa</td><td>Conserto de geladeira</td><td><span class="badge badge-info">Aguardando</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 8: PRESTADOR - CARTEIRA
+        ============================================ -->
+        <div id="screen8" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Carteira</h1>
+                <button class="btn btn-primary">Sacar</button>
+            </div>
+
+            <div class="grid-3">
+                <div class="card stat-card" style="border-left-color: var(--secondary);">
+                    <i class="fas fa-wallet stat-icon" style="color:var(--secondary); opacity:0.2;"></i>
+                    <div class="stat-number">R$ 1.240,00</div>
+                    <div class="stat-label">Saldo disponível</div>
+                </div>
+                <div class="card stat-card" style="border-left-color: var(--warning);">
+                    <i class="fas fa-clock stat-icon" style="color:var(--warning); opacity:0.2;"></i>
+                    <div class="stat-number">R$ 320,00</div>
+                    <div class="stat-label">Saldo bloqueado</div>
+                </div>
+                <div class="card stat-card" style="border-left-color: var(--primary);">
+                    <i class="fas fa-chart-line stat-icon" style="color:var(--primary); opacity:0.2;"></i>
+                    <div class="stat-number">R$ 1.560,00</div>
+                    <div class="stat-label">Recebimentos (mês)</div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <h3>Extrato</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>15/03/2026</td><td>João Santos</td><td>Troca de torneira</td><td>R$ 240,00</td><td><span class="badge badge-success">Pago</span></td></tr>
+                            <tr><td>10/03/2026</td><td>Maria Silva</td><td>Instalação elétrica</td><td>R$ 360,00</td><td><span class="badge badge-warning">Pendente</span></td></tr>
+                            <tr><td>05/03/2026</td><td>Pedro Costa</td><td>Conserto de geladeira</td><td>R$ 190,00</td><td><span class="badge badge-success">Pago</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 9: PRESTADOR - HISTÓRICO
+        ============================================ -->
+        <div id="screen9" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Histórico</h1>
+                <div class="flex-center">
+                    <input type="date" class="form-control" style="width:auto;">
+                    <button class="btn btn-primary btn-sm">Filtrar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Valor</th><th>Status</th><th>Avaliação</th></tr></thead>
+                        <tbody>
+                            <tr><td>João Santos</td><td>Troca de torneira</td><td>15/03/2026</td><td>R$ 240,00</td><td><span class="badge badge-success">Concluído</span></td><td><i class="fas fa-star" style="color:var(--warning);"></i> 5.0</td></tr>
+                            <tr><td>Maria Silva</td><td>Instalação elétrica</td><td>10/03/2026</td><td>R$ 360,00</td><td><span class="badge badge-warning">Em andamento</span></td><td>—</td></tr>
+                            <tr><td>Pedro Costa</td><td>Conserto de geladeira</td><td>05/03/2026</td><td>R$ 190,00</td><td><span class="badge badge-success">Concluído</span></td><td><i class="fas fa-star" style="color:var(--warning);"></i> 4.5</td></tr>
+                            <tr><td>Lucia Ferreira</td><td>Pintura de parede</td><td>01/03/2026</td><td>R$ 450,00</td><td><span class="badge badge-danger">Cancelado</span></td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 10: PRESTADOR - PERFIL
+        ============================================ -->
+        <div id="screen10" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Meu Perfil</h1>
+                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Editar Perfil</button>
+            </div>
+
+            <div class="card" style="display:flex; align-items:center; gap:32px; flex-wrap:wrap;">
+                <div class="avatar-circle" style="width:80px; height:80px; font-size:36px;">CS</div>
+                <div>
+                    <h2>Carlos Silva</h2>
+                    <div class="flex-center">
+                        <span class="badge badge-primary">Encanador</span>
+                        <span><i class="fas fa-star" style="color:var(--warning);"></i> 4.9 (128 avaliações)</span>
+                        <span class="text-muted">• 342 serviços</span>
+                    </div>
+                    <p class="text-muted mt-2">Especialista em instalações hidráulicas, manutenção e reparos.</p>
+                </div>
+            </div>
+
+            <div class="grid-2 mt-4">
+                <div class="card">
+                    <h3>Portfólio</h3>
+                    <div class="grid-3" style="margin-top:12px;">
+                        <div style="background:var(--background); border-radius:var(--radius); height:80px; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--text-light);"><i class="fas fa-image"></i></div>
+                        <div style="background:var(--background); border-radius:var(--radius); height:80px; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--text-light);"><i class="fas fa-image"></i></div>
+                        <div style="background:var(--background); border-radius:var(--radius); height:80px; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--text-light);"><i class="fas fa-image"></i></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Certificados</h3>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:8px 0; border-bottom:1px solid var(--border);"><i class="fas fa-certificate" style="color:var(--primary);"></i> NR-10 - Segurança em Eletricidade</li>
+                        <li style="padding:8px 0; border-bottom:1px solid var(--border);"><i class="fas fa-certificate" style="color:var(--primary);"></i> SENAI - Hidráulica Residencial</li>
+                        <li style="padding:8px 0;"><i class="fas fa-certificate" style="color:var(--primary);"></i> Curso de Solda - 2024</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 11: PRESTADOR - CHAT
+        ============================================ -->
+        <div id="screen11" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Chat <small>Negociação</small></h1>
+                <span class="badge badge-primary">Proposta: R$ 240,00</span>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <input type="text" class="form-control" placeholder="Pesquisar...">
+                    </div>
+                    <div class="chat-item active">
+                        <div class="avatar-circle">JS</div>
+                        <div>
+                            <div class="fw-600">João Santos</div>
+                            <div class="text-xs text-muted">Troca de torneira • R$ 240,00</div>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="avatar-circle">MS</div>
+                        <div>
+                            <div class="fw-600">Maria Silva</div>
+                            <div class="text-xs text-muted">Instalação elétrica • R$ 360,00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-main">
+                    <div class="chat-messages">
+                        <div class="chat-message received">Olá! Gostaria de saber sobre a troca da torneira.</div>
+                        <div class="chat-message sent">Oi! Claro, o valor é R$ 240,00 com instalação inclusa.</div>
+                        <div class="chat-message received">Ótimo! Aceito. Pode vir hoje?</div>
+                        <div class="chat-message sent">Sim, estou disponível às 14h. Confirma?</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-smile"></i></button>
+                        <button class="btn btn-ghost btn-sm"><i class="fas fa-paperclip"></i></button>
+                        <input type="text" placeholder="Digite uma mensagem...">
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <div class="flex-between mt-2" style="border-top:1px solid var(--border); padding-top:12px;">
+                        <div>
+                            <button class="btn btn-success btn-sm">Aceitar proposta</button>
+                            <button class="btn btn-outline btn-sm">Enviar contraproposta</button>
+                        </div>
+                        <button class="btn btn-danger btn-sm">Cancelar negociação</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 12: ADMIN - DASHBOARD
+        ============================================ -->
+        <div id="screen12" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="flex-center">
+                    <select class="form-control" style="width:auto;">
+                        <option>Últimos 30 dias</option>
+                        <option>Últimos 90 dias</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-4">
+                <div class="stat-card"><i class="fas fa-users stat-icon"></i><div class="stat-number">1.284</div><div class="stat-label">Clientes</div></div>
+                <div class="stat-card" style="border-left-color:var(--secondary);"><i class="fas fa-user-tie stat-icon" style="color:var(--secondary); opacity:0.2;"></i><div class="stat-number">342</div><div class="stat-label">Prestadores</div></div>
+                <div class="stat-card" style="border-left-color:var(--warning);"><i class="fas fa-check-circle stat-icon" style="color:var(--warning); opacity:0.2;"></i><div class="stat-number">1.892</div><div class="stat-label">Serviços realizados</div></div>
+                <div class="stat-card" style="border-left-color:var(--error);"><i class="fas fa-times-circle stat-icon" style="color:var(--error); opacity:0.2;"></i><div class="stat-number">47</div><div class="stat-label">Cancelamentos</div></div>
+            </div>
+
+            <div class="grid-2 mt-4">
+                <div class="card"><h3>Receita Mensal</h3><div class="chart-placeholder"><div class="chart-bar" style="height:60px;"></div><div class="chart-bar" style="height:90px;"></div><div class="chart-bar" style="height:40px;"></div><div class="chart-bar" style="height:110px;"></div><div class="chart-bar" style="height:70px;"></div><div class="chart-bar" style="height:130px;"></div></div></div>
+                <div class="card"><h3>Serviços por Categoria</h3><div class="chart-placeholder"><span style="background:var(--primary); padding:4px 12px; border-radius:999px;">Encanador 32%</span><span style="background:var(--secondary); padding:4px 12px; border-radius:999px;">Eletricista 28%</span><span style="background:var(--warning); padding:4px 12px; border-radius:999px;">Designer 24%</span></div></div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 13: ADMIN - RELATÓRIOS
+        ============================================ -->
+        <div id="screen13" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Relatórios</h1>
+                <div class="flex-center">
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</button>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="flex-between">
+                    <div class="flex-center"><label>Período:</label><input type="date" class="form-control" style="width:auto;"></div>
+                    <div class="flex-center"><label>Categoria:</label><select class="form-control" style="width:auto;"><option>Todas</option></select></div>
+                    <button class="btn btn-primary btn-sm">Gerar</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card"><h3>Receita Mensal</h3><div class="chart-placeholder"><div class="chart-bar" style="height:40px;"></div><div class="chart-bar" style="height:80px;"></div><div class="chart-bar" style="height:60px;"></div><div class="chart-bar" style="height:120px;"></div><div class="chart-bar" style="height:90px;"></div></div></div>
+                <div class="card"><h3>Distribuição por Categoria</h3><div class="chart-placeholder"><span style="background:var(--primary); padding:4px 12px; border-radius:999px;">Encanador</span><span style="background:var(--secondary); padding:4px 12px; border-radius:999px;">Eletricista</span><span style="background:var(--warning); padding:4px 12px; border-radius:999px;">Designer</span></div></div>
+            </div>
+            <div class="card mt-4">
+                <h3>Dados Detalhados</h3>
+                <div class="table-responsive"><table class="table"><thead><tr><th>Data</th><th>Cliente</th><th>Prestador</th><th>Valor</th><th>Status</th></tr></thead><tbody><tr><td>15/03/2026</td><td>João Santos</td><td>Carlos Silva</td><td>R$ 240,00</td><td><span class="badge badge-success">Concluído</span></td></tr><tr><td>10/03/2026</td><td>Maria Silva</td><td>Ana Oliveira</td><td>R$ 360,00</td><td><span class="badge badge-warning">Em andamento</span></td></tr></tbody></table></div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 14: ADMIN - CLIENTES
+        ============================================ -->
+        <div id="screen14" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Clientes</h1>
+                <div class="flex-center">
+                    <input type="text" class="form-control" placeholder="Pesquisar...">
+                    <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Novo</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>CPF</th><th>Status</th><th>Ações</th></tr></thead>
+                        <tbody>
+                            <tr><td>João Santos</td><td>joao@email.com</td><td>(11) 99999-9999</td><td>***.123.456-78</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-ghost btn-sm"><i class="fas fa-edit"></i></button><button class="btn btn-ghost btn-sm"><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>Maria Silva</td><td>maria@email.com</td><td>(11) 98888-8888</td><td>***.234.567-89</td><td><span class="badge badge-warning">Inativo</span></td><td><button class="btn btn-ghost btn-sm"><i class="fas fa-edit"></i></button><button class="btn btn-ghost btn-sm"><i class="fas fa-trash"></i></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex-between mt-4">
+                    <span class="text-sm text-muted">Mostrando 2 de 10</span>
+                    <div class="flex-center"><button class="btn btn-ghost btn-sm"><i class="fas fa-chevron-left"></i></button><span class="fw-600">1</span><button class="btn btn-ghost btn-sm"><i class="fas fa-chevron-right"></i></button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 15: ADMIN - PRESTADORES
+        ============================================ -->
+        <div id="screen15" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Prestadores</h1>
+                <div class="flex-center">
+                    <input type="text" class="form-control" placeholder="Pesquisar...">
+                    <button class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Aprovar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Nome</th><th>Categoria</th><th>Avaliação</th><th>Serviços</th><th>Situação</th><th>Ações</th></tr></thead>
+                        <tbody>
+                            <tr><td>Carlos Silva</td><td>Encanador</td><td><i class="fas fa-star" style="color:var(--warning);"></i> 4.9</td><td>342</td><td><span class="badge badge-success">Aprovado</span></td><td><button class="btn btn-danger btn-sm">Bloquear</button><button class="btn btn-ghost btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                            <tr><td>Ana Oliveira</td><td>Designer</td><td><i class="fas fa-star" style="color:var(--warning);"></i> 5.0</td><td>215</td><td><span class="badge badge-warning">Pendente</span></td><td><button class="btn btn-success btn-sm">Aprovar</button><button class="btn btn-ghost btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+        TELA 16: ADMIN - FINANCEIRO
+        ============================================ -->
+        <div id="screen16" class="screen">
+            <div class="top-navbar">
+                <h1 class="page-title">Financeiro</h1>
+                <div class="flex-center"><select class="form-control" style="width:auto;"><option>Últimos 30 dias</option></select></div>
+            </div>
+
+            <div class="grid-4">
+                <div class="stat-card"><i class="fas fa-arrow-up stat-icon" style="color:var(--success); opacity:0.2;"></i><div class="stat-number">R$ 45.230</div><div class="stat-label">Receita</div></div>
+                <div class="stat-card" style="border-left-color:var(--error);"><i class="fas fa-arrow-down stat-icon" style="color:var(--error); opacity:0.2;"></i><div class="stat-number">R$ 8.120</div><div class="stat-label">Despesas</div></div>
+                <div class="stat-card" style="border-left-color:var(--primary);"><i class="fas fa-chart-line stat-icon" style="color:var(--primary); opacity:0.2;"></i><div class="stat-number">R$ 37.110</div><div class="stat-label">Lucro</div></div>
+                <div class="stat-card" style="border-left-color:var(--warning);"><i class="fas fa-percent stat-icon" style="color:var(--warning); opacity:0.2;"></i><div class="stat-number">8%</div><div class="stat-label">Comissão</div></div>
+            </div>
+
+            <div class="card mt-4">
+                <h3>Fluxo de Caixa</h3>
+                <div class="chart-placeholder"><div class="chart-bar" style="height:50px;"></div><div class="chart-bar" style="height:100px;"></div><div class="chart-bar" style="height:70px;"></div><div class="chart-bar" style="height:140px;"></div><div class="chart-bar" style="height:90px;"></div></div>
+            </div>
+
+            <div class="card mt-4">
+                <h3>Lançamentos</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Data</th><th>Cliente</th><th>Prestador</th><th>Valor</th><th>Comissão</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>15/03/2026</td><td>João Santos</td><td>Carlos Silva</td><td>R$ 240,00</td><td>R$ 24,00</td><td><span class="badge badge-success">Pago</span></td></tr>
+                            <tr><td>10/03/2026</td><td>Maria Silva</td><td>Ana Oliveira</td><td>R$ 360,00</td><td>R$ 36,00</td><td><span class="badge badge-warning">Pendente</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- fim main-content -->
+
+    <script>
+        // ============================================
+        // Navegação entre telas
+        // ============================================
+        const menuLinks = document.querySelectorAll('.sidebar-nav a[data-screen]');
+        const screens = document.querySelectorAll('.screen');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebarNav');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Remove active de todos os links
+                menuLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Mostra a tela correta
+                const screenId = link.dataset.screen;
+                screens.forEach(screen => {
+                    screen.classList.remove('active');
+                    if (screen.id === screenId) {
+                        screen.classList.add('active');
+                    }
+                });
+
+                // Fecha sidebar no mobile
+                if (window.innerWidth <= 992) {
+                    sidebar.classList.remove('open');
+                }
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // Fecha sidebar ao clicar fora (mobile)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) {
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // ============================================
+        // Demonstração: Skeleton Loading (simulado)
+        // ============================================
+        // Para demonstrar, podemos adicionar um skeleton em algumas telas
+        // mas como é uma demonstração, apenas mostramos os componentes.
+        console.log('ServiceHub UI Kit carregado com sucesso!');
+    </script>
+</body>
+</html>
